@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Devgad Hapus Aam 🥭</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: url("https://images.unsplash.com/photo-1605027990121-cbae9f0d77e4") no-repeat center/cover;
+      color: white;
+      text-align: center;
+    }
+
+    .overlay {
+      background: rgba(0,0,0,0.7);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #ffcc00;
+      font-size: 40px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 10px;
+      margin: auto;
+      max-width: 400px;
+    }
+
+    img {
+      width: 220px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    select, textarea, input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    .success {
+      margin-top: 20px;
+      color: lightgreen;
+      font-size: 22px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+  <h1>🥭 Devgad Hapus Aam</h1>
+  <p>Premium Mangoes (170–200 grams)</p>
+
+  <div class="card">
+
+    <img src="https://images.unsplash.com/photo-1553279768-865429fa0078">
+
+    <h2>₹1700 / Dozen</h2>
+
+    <h3>Select Quantity</h3>
+    <select id="quantity">
+      <option value="1">1 Dozen</option>
+      <option value="2">2 Dozen</option>
+      <option value="3">3 Dozen</option>
+      <option value="4">4 Dozen</option>
+      <option value="5">5 Dozen</option>
+      <option value="10">10 Dozen</option>
+    </select>
+
+    <h3>Delivery Address</h3>
+    <textarea id="address" placeholder="Enter full address"></textarea>
+
+    <h3>Payment (UPI)</h3>
+    <p>Send payment to: <b>9588434132</b></p>
+
+    <p>Upload Payment Screenshot</p>
+    <input type="file" id="file">
+
+    <br><br>
+    <button onclick="placeOrder()">Place Order</button>
+
+    <div id="result"></div>
+
+  </div>
+
+</div>
+
+<script>
+function placeOrder() {
+
+  let qty = document.getElementById("quantity").value;
+  let address = document.getElementById("address").value;
+
+  if(address === "") {
+    alert("Please enter delivery address");
+    return;
+  }
+
+  let total = qty * 1700;
+
+  // Show success UI
+  document.getElementById("result").innerHTML =
+  "<div class='success'>✅ Order Placed Successfully!</div>";
+
+  // WhatsApp message
+  let msg =
+  "🥭 *New Mango Order* 🥭%0A" +
+  "Product: Devgad Hapus Aam%0A" +
+  "Quantity: " + qty + " Dozen%0A" +
+  "Total: ₹" + total + "%0A" +
+  "Address: " + address + "%0A" +
+  "Payment Done ✅%0A" +
+  "Screenshot Attached 📸";
+
+  let phone = "919588434132";
+
+  let link = "https://wa.me/" + phone + "?text=" + msg;
+
+  // open WhatsApp
+  setTimeout(() => {
+    window.open(link, "_blank");
+  }, 1500);
+}
+</script>
+
+</body>
+</html>
